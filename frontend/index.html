@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FoodieAnshu — Order Delicious Food Online</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+  <body>
+    <!-- ==================== NAVBAR ==================== -->
+    <nav class="navbar" id="navbar">
+      <div class="nav-container">
+        <a href="/" class="logo"><i class="fas fa-utensils"></i> FoodieAnshu</a>
+        <div class="nav-links">
+          <a href="#featured" class="nav-link">Featured</a>
+          <a href="#menu" class="nav-link">Menu</a>
+          <a href="#testimonials" class="nav-link">Reviews</a>
+        </div>
+        <div class="nav-search" id="navSearch">
+          <i class="fas fa-search"></i>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search dishes, categories..."
+            oninput="handleSearch()"
+          />
+          <button
+            class="search-clear hidden"
+            id="searchClear"
+            onclick="clearSearch()"
+          >
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="nav-actions">
+          <button
+            class="btn-icon cart-btn"
+            onclick="toggleCart()"
+            id="cartBtn"
+            aria-label="Cart"
+          >
+            <i class="fas fa-shopping-bag"></i>
+            <span class="cart-badge" id="cartBadge">0</span>
+          </button>
+          <div id="authSection"></div>
+        </div>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ==================== MOBILE NAV DRAWER ==================== -->
+    <div class="mobile-drawer-overlay" id="mobileDrawerOverlay"></div>
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div class="mobile-drawer-header">
+        <a href="/" class="logo"><i class="fas fa-utensils"></i> FoodieAnshu</a>
+        <button class="mobile-drawer-close" id="mobileDrawerClose">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="mobile-drawer-search">
+        <i class="fas fa-search"></i>
+        <input
+          type="text"
+          id="mobileSearchInput"
+          placeholder="Search dishes..."
+          oninput="handleMobileSearch()"
+        />
+      </div>
+      <nav class="mobile-drawer-nav">
+        <a href="#featured" onclick="closeMobileDrawer()"
+          ><i class="fas fa-fire"></i> Featured</a
+        >
+        <a href="#menu" onclick="closeMobileDrawer()"
+          ><i class="fas fa-hamburger"></i> Menu</a
+        >
+        <a href="#testimonials" onclick="closeMobileDrawer()"
+          ><i class="fas fa-star"></i> Reviews</a
+        >
+        <a
+          href="#"
+          onclick="
+            toggleCart();
+            closeMobileDrawer();
+          "
+          ><i class="fas fa-shopping-bag"></i> Cart
+          <span class="mobile-cart-count" id="mobileCartCount">0</span></a
+        >
+      </nav>
+      <div class="mobile-drawer-auth" id="mobileAuthSection"></div>
+    </div>
+
+    <!-- ==================== AUTH MODAL ==================== -->
+    <div class="modal-overlay" id="authModal">
+      <div class="modal auth-modal">
+        <button class="modal-close" onclick="closeAuthModal()">
+          <i class="fas fa-times"></i>
+        </button>
+        <div class="auth-modal-left">
+          <div class="auth-illustration">
+            <i class="fas fa-utensils"></i>
+            <h2>Welcome to FoodieAnshu</h2>
+            <p>Order delicious food delivered to your doorstep</p>
+          </div>
+        </div>
+        <div class="auth-modal-right">
+          <h2 id="authModalTitle">Sign In</h2>
+          <p class="auth-subtitle" id="authSubtitle">
+            Welcome back! Enter your details
+          </p>
+          <form id="loginForm" onsubmit="handleLogin(event)">
+            <div class="form-group">
+              <label><i class="fas fa-envelope"></i> Email</label>
+              <input
+                type="email"
+                id="loginEmail"
+                required
+                placeholder="you@example.com"
+              />
+            </div>
+            <div class="form-group">
+              <label><i class="fas fa-lock"></i> Password</label>
+              <input
+                type="password"
+                id="loginPassword"
+                required
+                placeholder="Your password"
+              />
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">
+              <i class="fas fa-sign-in-alt"></i> Sign In
+            </button>
+            <p class="form-switch">
+              Don't have an account?
+              <a href="#" onclick="showRegister()">Sign Up</a>
+            </p>
+          </form>
+          <form
+            id="registerForm"
+            class="hidden"
+            onsubmit="handleRegister(event)"
+          >
+            <div class="form-row">
+              <div class="form-group">
+                <label>Full Name</label
+                ><input
+                  type="text"
+                  id="regName"
+                  required
+                  placeholder="John Doe"
+                />
+              </div>
+              <div class="form-group">
+                <label>Phone</label
+                ><input type="tel" id="regPhone" placeholder="+1234567890" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Email</label
+              ><input
+                type="email"
+                id="regEmail"
+                required
+                placeholder="you@example.com"
+              />
+            </div>
+            <div class="form-group">
+              <label>Password</label
+              ><input
+                type="password"
+                id="regPassword"
+                required
+                minlength="6"
+                placeholder="Min 6 characters"
+              />
+            </div>
+            <div class="form-group">
+              <label>Delivery Address</label
+              ><textarea
+                id="regAddress"
+                rows="2"
+                placeholder="Your delivery address"
+              ></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">
+              <i class="fas fa-user-plus"></i> Create Account
+            </button>
+            <p class="form-switch">
+              Already have an account?
+              <a href="#" onclick="showLogin()">Sign In</a>
+            </p>
+          </form>
+          <div id="authError" class="error-msg hidden"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== HERO ==================== -->
+    <section class="hero" id="heroSection">
+      <div class="hero-bg"></div>
+      <div class="hero-container">
+        <div class="hero-content">
+          <span class="hero-badge"
+            ><i class="fas fa-fire"></i> #1 Food Delivery</span
+          >
+          <h1>
+            Delicious Food,<br /><span class="gradient-text"
+              >Delivered Fast</span
+            >
+          </h1>
+          <p>
+            Fresh meals from top restaurants delivered to your doorstep in under
+            45 minutes. Quality ingredients, amazing taste.
+          </p>
+          <div class="hero-actions">
+            <a href="#menu" class="btn btn-primary btn-lg"
+              ><i class="fas fa-compass"></i> Explore Menu</a
+            >
+            <a href="#featured" class="btn btn-outline-white btn-lg"
+              ><i class="fas fa-fire"></i> Featured</a
+            >
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <span class="hero-stat-num" id="heroMenuCount">19+</span
+              ><span class="hero-stat-label">Dishes</span>
+            </div>
+            <div class="hero-stat-divider"></div>
+            <div class="hero-stat">
+              <span class="hero-stat-num">4.8</span
+              ><span class="hero-stat-label">Rating</span>
+            </div>
+            <div class="hero-stat-divider"></div>
+            <div class="hero-stat">
+              <span class="hero-stat-num">30min</span
+              ><span class="hero-stat-label">Avg Delivery</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-image-wrapper">
+            <img
+              src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600"
+              alt="Delicious Food"
+            />
+            <div class="hero-float-card hero-float-1">
+              <i class="fas fa-truck"></i>
+              <div>
+                <strong>Free Delivery</strong><span>Orders over $30</span>
+              </div>
+            </div>
+            <div class="hero-float-card hero-float-2">
+              <i class="fas fa-star"></i>
+              <div><strong>Top Rated</strong><span>4.8 / 5.0</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PROMO BANNER ==================== -->
+    <section class="promo-strip">
+      <div class="container">
+        <div class="promo-items">
+          <div class="promo-item">
+            <i class="fas fa-truck"></i>
+            <div>
+              <strong>Free Delivery</strong><span>On orders over $30</span>
+            </div>
+          </div>
+          <div class="promo-item">
+            <i class="fas fa-shield-alt"></i>
+            <div>
+              <strong>Fresh & Safe</strong><span>Quality guaranteed</span>
+            </div>
+          </div>
+          <div class="promo-item">
+            <i class="fas fa-clock"></i>
+            <div>
+              <strong>Fast Service</strong><span>Under 45 minutes</span>
+            </div>
+          </div>
+          <div class="promo-item">
+            <i class="fas fa-percent"></i>
+            <div><strong>Coupons</strong><span>Save on every order</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FEATURED ==================== -->
+    <section class="section" id="featured">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag"><i class="fas fa-fire"></i> Popular</span>
+            <h2 class="section-title">Featured Items</h2>
+            <p class="section-desc">Chef's specials and customer favorites</p>
+          </div>
+        </div>
+        <div class="featured-scroll" id="featuredScroll">
+          <div class="featured-grid" id="featuredGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CATEGORIES ==================== -->
+    <section class="section section-alt" id="categories">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag"
+              ><i class="fas fa-th-large"></i> Browse</span
+            >
+            <h2 class="section-title">Categories</h2>
+          </div>
+        </div>
+        <div class="categories-scroll">
+          <div class="categories-grid" id="categoriesGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MENU ==================== -->
+    <section class="section" id="menu">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-tag"
+              ><i class="fas fa-utensils"></i> Order Now</span
+            >
+            <h2 class="section-title">Our Menu</h2>
+          </div>
+        </div>
+        <div class="menu-toolbar">
+          <div class="menu-filters" id="menuFilters">
+            <button
+              class="filter-chip active"
+              data-cat="all"
+              onclick="filterByCategory('all', this)"
+            >
+              <i class="fas fa-border-all"></i> All
+            </button>
+          </div>
+          <div class="menu-toolbar-right">
+            <label class="veg-toggle">
+              <input
+                type="checkbox"
+                id="vegToggle"
+                onchange="handleVegToggle()"
+              />
+              <span class="veg-slider"></span>
+              <span class="veg-label"
+                ><i class="fas fa-leaf"></i> Veg Only</span
+              >
+            </label>
+          </div>
+        </div>
+        <div class="menu-grid" id="menuGrid"></div>
+        <div class="empty-state hidden" id="emptyMenu">
+          <div class="empty-icon"><i class="fas fa-search"></i></div>
+          <h3>No dishes found</h3>
+          <p>Try a different search or filter</p>
+          <button
+            class="btn btn-outline btn-sm"
+            onclick="
+              filterByCategory('all', null);
+              document.getElementById('searchInput').value = '';
+              searchQuery = '';
+              loadMenu();
+            "
+          >
+            Reset Filters
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ITEM DETAIL MODAL ==================== -->
+    <div class="modal-overlay" id="itemModal">
+      <div class="modal modal-lg item-detail-modal">
+        <button class="modal-close" onclick="closeItemModal()">
+          <i class="fas fa-times"></i>
+        </button>
+        <div id="itemDetailContent"></div>
+      </div>
+    </div>
+
+    <!-- ==================== TESTIMONIALS ==================== -->
+    <section class="section section-alt" id="testimonials">
+      <div class="container">
+        <div class="section-header center">
+          <div>
+            <span class="section-tag"
+              ><i class="fas fa-star"></i> Testimonials</span
+            >
+            <h2 class="section-title">What People Say</h2>
+            <p class="section-desc">Real reviews from real customers</p>
+          </div>
+        </div>
+        <div class="testimonials-grid" id="testimonialsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== CART SIDEBAR ==================== -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <aside class="cart-sidebar" id="cartSidebar">
+      <div class="cart-header">
+        <h3><i class="fas fa-shopping-bag"></i> Your Cart</h3>
+        <button class="cart-close-btn" onclick="toggleCart()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-empty hidden" id="cartEmpty">
+        <div class="empty-icon"><i class="fas fa-shopping-basket"></i></div>
+        <h3>Your cart is empty</h3>
+        <p>Add some delicious items!</p>
+        <button class="btn btn-outline btn-sm" onclick="toggleCart()">
+          Browse Menu
+        </button>
+      </div>
+      <div class="cart-footer" id="cartFooter">
+        <div class="cart-summary">
+          <div class="cart-summary-row">
+            <span>Subtotal</span><span id="cartSubtotal">$0.00</span>
+          </div>
+          <div class="cart-summary-row">
+            <span>Delivery</span><span id="cartDelivery">$3.99</span>
+          </div>
+          <div class="cart-summary-total">
+            <span>Total</span><span id="cartTotal">$0.00</span>
+          </div>
+        </div>
+        <button
+          class="btn btn-primary btn-full btn-lg"
+          onclick="showCheckout()"
+        >
+          <i class="fas fa-lock"></i> Secure Checkout
+        </button>
+      </div>
+    </aside>
+
+    <!-- ==================== CHECKOUT MODAL ==================== -->
+    <div class="modal-overlay" id="checkoutModal">
+      <div class="modal modal-xl checkout-modal">
+        <button class="modal-close" onclick="closeCheckoutModal()">
+          <i class="fas fa-times"></i>
+        </button>
+        <div class="checkout-grid">
+          <div class="checkout-form-section">
+            <h2><i class="fas fa-shopping-bag"></i> Checkout</h2>
+            <form id="checkoutForm" onsubmit="handleCheckout(event)">
+              <div class="form-section-label">
+                <i class="fas fa-map-marker-alt"></i> Delivery Details
+              </div>
+              <div class="form-group">
+                <label>Delivery Address</label>
+                <textarea
+                  id="checkoutAddress"
+                  rows="3"
+                  required
+                  placeholder="Enter your full delivery address"
+                ></textarea>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Payment Method</label>
+                  <select id="paymentMethod">
+                    <option value="cash_on_delivery">Cash on Delivery</option>
+                    <option value="card">Card (Demo)</option>
+                    <option value="upi">UPI (Demo)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Special Instructions</label>
+                  <input
+                    type="text"
+                    id="orderNotes"
+                    placeholder="Any special requests..."
+                  />
+                </div>
+              </div>
+              <div class="form-section-label">
+                <i class="fas fa-ticket-alt"></i> Coupon Code
+              </div>
+              <div class="coupon-row">
+                <input
+                  type="text"
+                  id="couponCode"
+                  placeholder="Enter code"
+                  style="
+                    text-transform: uppercase;
+                    font-family: monospace;
+                    letter-spacing: 1.5px;
+                  "
+                />
+                <button
+                  type="button"
+                  class="btn btn-outline btn-sm"
+                  onclick="applyCoupon()"
+                >
+                  <i class="fas fa-check"></i> Apply
+                </button>
+              </div>
+              <p id="couponMsg" class="coupon-msg"></p>
+              <button
+                type="submit"
+                class="btn btn-primary btn-full btn-lg checkout-submit-btn"
+              >
+                <i class="fas fa-check-circle"></i> Place Order
+              </button>
+            </form>
+          </div>
+          <div class="checkout-summary-section">
+            <div class="checkout-summary-card" id="checkoutSummary"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== ORDERS MODAL ==================== -->
+    <div class="modal-overlay" id="ordersModal">
+      <div class="modal modal-lg">
+        <button class="modal-close" onclick="closeOrdersModal()">
+          <i class="fas fa-times"></i>
+        </button>
+        <div class="modal-header-fancy">
+          <i class="fas fa-receipt"></i>
+          <h2>My Orders</h2>
+        </div>
+        <div class="modal-body" id="ordersList"></div>
+        <div class="empty-state hidden" id="emptyOrders">
+          <div class="empty-icon"><i class="fas fa-receipt"></i></div>
+          <h3>No orders yet</h3>
+          <p>Start ordering to see your history here!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== REVIEW MODAL ==================== -->
+    <div class="modal-overlay" id="reviewModal">
+      <div class="modal modal-sm">
+        <button class="modal-close" onclick="closeReviewModal()">
+          <i class="fas fa-times"></i>
+        </button>
+        <div class="modal-header-fancy">
+          <i class="fas fa-star"></i>
+          <h2>Write a Review</h2>
+        </div>
+        <div class="modal-body">
+          <form id="reviewForm" onsubmit="submitReview(event)">
+            <input type="hidden" id="reviewItemId" />
+            <div class="form-group">
+              <label>Item</label>
+              <p id="reviewItemName" class="review-item-name"></p>
+            </div>
+            <div class="form-group">
+              <label>Your Rating</label>
+              <div class="star-input" id="starInput">
+                <i class="fas fa-star" data-rating="1"></i>
+                <i class="fas fa-star" data-rating="2"></i>
+                <i class="fas fa-star" data-rating="3"></i>
+                <i class="fas fa-star" data-rating="4"></i>
+                <i class="fas fa-star" data-rating="5"></i>
+              </div>
+              <input type="hidden" id="reviewRating" value="0" />
+              <input type="hidden" id="reviewOrderId" value="" />
+            </div>
+            <div class="form-group">
+              <label>Comment (optional)</label>
+              <textarea
+                id="reviewComment"
+                rows="3"
+                placeholder="Tell us about your experience..."
+              ></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">
+              <i class="fas fa-paper-plane"></i> Submit Review
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SUCCESS MODAL ==================== -->
+    <div class="modal-overlay" id="successModal">
+      <div class="modal modal-sm success-modal">
+        <div class="success-animation">
+          <div class="success-circle"><i class="fas fa-check"></i></div>
+        </div>
+        <h2>Order Placed!</h2>
+        <p>
+          Your order has been placed successfully.<br />Track it in My Orders.
+        </p>
+        <button class="btn btn-primary" onclick="closeSuccessModal()">
+          Got It!
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== TOAST ==================== -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ==================== BACK TO TOP ==================== -->
+    <button
+      class="back-to-top"
+      id="backToTop"
+      onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+    >
+      <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-main">
+          <div class="footer-brand">
+            <a href="/" class="logo"
+              ><i class="fas fa-utensils"></i> FoodieAnshu</a
+            >
+            <p>
+              Delivering happiness, one meal at a time. Fresh ingredients, fast
+              delivery, amazing taste.
+            </p>
+            <div class="footer-social">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>Quick Links</h4>
+            <a href="#menu"><i class="fas fa-hamburger"></i> Menu</a>
+            <a href="#featured"><i class="fas fa-fire"></i> Featured</a>
+            <a href="#" onclick="showOrders()"
+              ><i class="fas fa-receipt"></i> My Orders</a
+            >
+          </div>
+          <div class="footer-col">
+            <h4>Support</h4>
+            <a href="#"><i class="fas fa-question-circle"></i> FAQ</a>
+            <a href="#"><i class="fas fa-headset"></i> Help Center</a>
+            <a href="#"><i class="fas fa-shield-alt"></i> Privacy Policy</a>
+          </div>
+          <div class="footer-col">
+            <h4>Contact</h4>
+            <p><i class="fas fa-envelope"></i> support@FoodieAnshu.com</p>
+            <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+            <p><i class="fas fa-map-marker-alt"></i> 123 Food Street, NY</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2026 FoodieAnshu. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/static/js/app.js"></script>
+  </body>
+</html>

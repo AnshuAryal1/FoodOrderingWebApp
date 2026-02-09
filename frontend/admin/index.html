@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FoodieAnshu Admin</title>
+    <link rel="stylesheet" href="/static/admin/css/admin.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  </head>
+  <body>
+    <div id="login-screen" class="login-screen">
+      <div class="login-card">
+        <div class="login-logo">
+          <i class="fas fa-utensils"></i>
+          <h1>FoodieAnshu</h1>
+          <p>Admin Dashboard</p>
+        </div>
+        <form id="login-form">
+          <div class="form-group">
+            <label><i class="fas fa-envelope"></i> Email</label>
+            <input
+              type="email"
+              id="login-email"
+              value="admin@foodie.com"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-lock"></i> Password</label>
+            <input
+              type="password"
+              id="login-password"
+              value="admin123"
+              required
+            />
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">
+            <i class="fas fa-sign-in-alt"></i> Sign In
+          </button>
+          <p id="login-error" class="error-text"></p>
+        </form>
+      </div>
+    </div>
+
+    <div id="dashboard" class="dashboard" style="display: none">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <i class="fas fa-utensils logo-icon"></i>
+          <span class="logo-text">FoodieAnshu</span>
+          <button class="sidebar-toggle" id="sidebar-toggle">
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+        <nav class="sidebar-nav">
+          <a href="#" class="nav-item active" data-page="overview"
+            ><i class="fas fa-chart-pie"></i><span>Overview</span></a
+          >
+          <a href="#" class="nav-item" data-page="orders"
+            ><i class="fas fa-shopping-bag"></i><span>Orders</span
+            ><span class="nav-badge" id="pending-badge">0</span></a
+          >
+          <a href="#" class="nav-item" data-page="menu"
+            ><i class="fas fa-hamburger"></i><span>Menu Items</span></a
+          >
+          <a href="#" class="nav-item" data-page="categories"
+            ><i class="fas fa-tags"></i><span>Categories</span></a
+          >
+          <a href="#" class="nav-item" data-page="customers"
+            ><i class="fas fa-users"></i><span>Customers</span></a
+          >
+          <a href="#" class="nav-item" data-page="coupons"
+            ><i class="fas fa-ticket-alt"></i><span>Coupons</span></a
+          >
+          <a href="#" class="nav-item" data-page="analytics"
+            ><i class="fas fa-chart-line"></i><span>Analytics</span></a
+          >
+          <a href="#" class="nav-item" data-page="reviews"
+            ><i class="fas fa-star"></i><span>Reviews</span></a
+          >
+          <a href="#" class="nav-item" data-page="activity"
+            ><i class="fas fa-history"></i><span>Activity Log</span></a
+          >
+        </nav>
+        <div class="sidebar-footer">
+          <div class="admin-profile">
+            <div class="admin-avatar"><i class="fas fa-user-shield"></i></div>
+            <div class="admin-info">
+              <span class="admin-name" id="admin-name">Admin</span>
+              <span class="admin-role">Administrator</span>
+            </div>
+          </div>
+          <button id="logout-btn" class="btn-logout">
+            <i class="fas fa-sign-out-alt"></i><span>Logout</span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button class="mobile-toggle" id="mobile-toggle">
+              <i class="fas fa-bars"></i>
+            </button>
+            <h2 id="page-title">Overview</h2>
+          </div>
+          <div class="topbar-right">
+            <div class="topbar-search">
+              <i class="fas fa-search"></i
+              ><input type="text" placeholder="Search..." id="global-search" />
+            </div>
+            <div class="topbar-actions">
+              <button class="topbar-btn" id="refresh-btn" title="Refresh">
+                <i class="fas fa-sync-alt"></i>
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <div class="page-content">
+          <!-- OVERVIEW -->
+          <section id="page-overview" class="page active">
+            <div class="stats-grid">
+              <div class="stat-card stat-blue">
+                <div class="stat-icon"><i class="fas fa-shopping-bag"></i></div>
+                <div class="stat-info">
+                  <span class="stat-value" id="stat-orders">0</span
+                  ><span class="stat-label">Total Orders</span>
+                </div>
+              </div>
+              <div class="stat-card stat-green">
+                <div class="stat-icon"><i class="fas fa-dollar-sign"></i></div>
+                <div class="stat-info">
+                  <span class="stat-value" id="stat-revenue">$0</span
+                  ><span class="stat-label">Total Revenue</span>
+                </div>
+              </div>
+              <div class="stat-card stat-purple">
+                <div class="stat-icon"><i class="fas fa-users"></i></div>
+                <div class="stat-info">
+                  <span class="stat-value" id="stat-customers">0</span
+                  ><span class="stat-label">Customers</span>
+                </div>
+              </div>
+              <div class="stat-card stat-orange">
+                <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                <div class="stat-info">
+                  <span class="stat-value" id="stat-pending">0</span
+                  ><span class="stat-label">Pending Orders</span>
+                </div>
+              </div>
+              <div class="stat-card stat-teal">
+                <div class="stat-icon"><i class="fas fa-hamburger"></i></div>
+                <div class="stat-info">
+                  <span class="stat-value" id="stat-menu">0</span
+                  ><span class="stat-label">Menu Items</span>
+                </div>
+              </div>
+              <div class="stat-card stat-pink">
+                <div class="stat-icon"><i class="fas fa-chart-bar"></i></div>
+                <div class="stat-info">
+                  <span class="stat-value" id="stat-avg">$0</span
+                  ><span class="stat-label">Avg Order Value</span>
+                </div>
+              </div>
+            </div>
+            <div class="overview-grid">
+              <div class="card chart-card">
+                <div class="card-header">
+                  <h3>
+                    <i class="fas fa-chart-area"></i> Revenue (Last 30 Days)
+                  </h3>
+                </div>
+                <div class="card-body">
+                  <canvas id="revenue-chart"></canvas>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-header">
+                  <h3><i class="fas fa-fire"></i> Top Selling Items</h3>
+                </div>
+                <div class="card-body">
+                  <div id="top-items-list" class="top-items-list"></div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <h3><i class="fas fa-clock"></i> Recent Orders</h3>
+                <a href="#" class="view-all" onclick="switchPage('orders')"
+                  >View All</a
+                >
+              </div>
+              <div class="card-body no-padding">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Order #</th>
+                      <th>Customer</th>
+                      <th>Items</th>
+                      <th>Total</th>
+                      <th>Status</th>
+                      <th>Date</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recent-orders-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- ORDERS -->
+          <section id="page-orders" class="page">
+            <div class="page-header">
+              <div class="filter-group">
+                <select id="order-status-filter" class="filter-select">
+                  <option value="">All Statuses</option>
+                  <option value="pending">Pending</option>
+                  <option value="confirmed">Confirmed</option>
+                  <option value="preparing">Preparing</option>
+                  <option value="out_for_delivery">Out for Delivery</option>
+                  <option value="delivered">Delivered</option>
+                  <option value="cancelled">Cancelled</option>
+                </select>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-body no-padding">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Order #</th>
+                      <th>Customer</th>
+                      <th>Items</th>
+                      <th>Subtotal</th>
+                      <th>Final</th>
+                      <th>Payment</th>
+                      <th>Status</th>
+                      <th>Date</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="orders-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- MENU -->
+          <section id="page-menu" class="page">
+            <div class="page-header">
+              <button class="btn btn-primary" onclick="openMenuModal()">
+                <i class="fas fa-plus"></i> Add Item
+              </button>
+            </div>
+            <div class="card">
+              <div class="card-body no-padding">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Image</th>
+                      <th>Name</th>
+                      <th>Category</th>
+                      <th>Price</th>
+                      <th>Discount</th>
+                      <th>Rating</th>
+                      <th>Featured</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="menu-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- CATEGORIES -->
+          <section id="page-categories" class="page">
+            <div class="page-header">
+              <button class="btn btn-primary" onclick="openCategoryModal()">
+                <i class="fas fa-plus"></i> Add Category
+              </button>
+            </div>
+            <div class="categories-grid" id="categories-grid"></div>
+          </section>
+
+          <!-- CUSTOMERS -->
+          <section id="page-customers" class="page">
+            <div class="card">
+              <div class="card-body no-padding">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Email</th>
+                      <th>Phone</th>
+                      <th>Role</th>
+                      <th>Status</th>
+                      <th>Joined</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="customers-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- COUPONS -->
+          <section id="page-coupons" class="page">
+            <div class="page-header">
+              <button class="btn btn-primary" onclick="openCouponModal()">
+                <i class="fas fa-plus"></i> Create Coupon
+              </button>
+            </div>
+            <div class="card">
+              <div class="card-body no-padding">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Code</th>
+                      <th>Description</th>
+                      <th>Type</th>
+                      <th>Value</th>
+                      <th>Min Order</th>
+                      <th>Usage</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="coupons-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- ANALYTICS -->
+          <section id="page-analytics" class="page">
+            <div class="page-header">
+              <div class="filter-group">
+                <select
+                  id="analytics-days"
+                  class="filter-select"
+                  onchange="loadAnalytics()"
+                >
+                  <option value="7">Last 7 Days</option>
+                  <option value="30" selected>Last 30 Days</option>
+                  <option value="90">Last 90 Days</option>
+                </select>
+              </div>
+            </div>
+            <div class="analytics-grid">
+              <div class="card chart-card">
+                <div class="card-header">
+                  <h3><i class="fas fa-chart-line"></i> Revenue Trend</h3>
+                </div>
+                <div class="card-body">
+                  <canvas id="analytics-revenue-chart"></canvas>
+                </div>
+              </div>
+              <div class="card chart-card">
+                <div class="card-header">
+                  <h3><i class="fas fa-chart-pie"></i> Order Status</h3>
+                </div>
+                <div class="card-body">
+                  <canvas id="order-status-chart"></canvas>
+                </div>
+              </div>
+            </div>
+            <div class="analytics-grid">
+              <div class="card">
+                <div class="card-header">
+                  <h3><i class="fas fa-trophy"></i> Top Selling Items</h3>
+                </div>
+                <div class="card-body no-padding">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>#</th>
+                        <th>Item</th>
+                        <th>Sold</th>
+                        <th>Revenue</th>
+                      </tr>
+                    </thead>
+                    <tbody id="analytics-top-items"></tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-header">
+                  <h3><i class="fas fa-info-circle"></i> Key Metrics</h3>
+                </div>
+                <div class="card-body">
+                  <div class="metric-list">
+                    <div class="metric-item">
+                      <span class="metric-label">Repeat Customer Rate</span
+                      ><span class="metric-value" id="repeat-rate">0%</span>
+                    </div>
+                    <div class="metric-item">
+                      <span class="metric-label">Orders Today</span
+                      ><span class="metric-value" id="orders-today-metric"
+                        >0</span
+                      >
+                    </div>
+                    <div class="metric-item">
+                      <span class="metric-label">Revenue Today</span
+                      ><span class="metric-value" id="revenue-today-metric"
+                        >$0</span
+                      >
+                    </div>
+                    <div class="metric-item">
+                      <span class="metric-label">Delivered Orders</span
+                      ><span class="metric-value" id="delivered-metric">0</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- REVIEWS -->
+          <section id="page-reviews" class="page">
+            <div class="card">
+              <div class="card-body no-padding">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>User</th>
+                      <th>Rating</th>
+                      <th>Comment</th>
+                      <th>Date</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="reviews-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- ACTIVITY LOG -->
+          <section id="page-activity" class="page">
+            <div class="card">
+              <div class="card-body no-padding">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Action</th>
+                      <th>Details</th>
+                      <th>Date</th>
+                    </tr>
+                  </thead>
+                  <tbody id="activity-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <div class="modal-overlay" id="modal-overlay">
+      <div class="modal" id="modal">
+        <div class="modal-header">
+          <h3 id="modal-title">Modal</h3>
+          <button class="modal-close" onclick="closeModal()">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="modal-body" id="modal-body"></div>
+      </div>
+    </div>
+    <div id="toast-container" class="toast-container"></div>
+    <script src="/static/admin/js/admin.js"></script>
+  </body>
+</html>
